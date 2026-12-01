@@ -1,0 +1,53 @@
+# Map shot example: Ep.02 opening idea. From the Gulf (Ep.01) across the globe to Yakutia and Oymyakon.
+# Rule: the moment the voice names a place, it lights up (t0 = the stressed word).
+project: map_yakutia
+assets: assets
+sfx_volume: 0.5
+shots:
+  - id: m01
+    type: map
+    dur: 6
+    tint: fire
+    cue: "From one of the hottest places on Earth..."
+    cam:
+      ease: inOut
+      keys:
+        - {t: 0,   lon: 55,  lat: 25, span: 40}
+        - {t: 2.2, lon: 90,  lat: 45, span: 150}
+        - {t: 5.2, lon: 125, lat: 60, span: 75}
+    elements:
+      - {type: pin, lon: 55.27, lat: 25.2, label: "Дубай", color: fire, t0: 0.2}
+      - {type: temp, lon: 55.27, lat: 25.2, dy: 120, to: 50, suffix: "°C", color: fire, size: 120, t0: 0.5}
+      - {type: route, points: [[55.27, 25.2], [143.15, 63.46]], color: white, t0: 2.0, dur: 3.0}
+      - {type: pin, lon: 143.15, lat: 63.46, t0: 4.9, sfx: false}
+
+  - id: m02
+    type: map
+    dur: 6
+    tint: ice
+    provinces: [RUS]
+    rivers: true
+    transition: {kind: fade, dur: 0.4}
+    cue: "...to Yakutia, a region bigger than Argentina. Its spine is the Lena."
+    cam: {from: {lon: 100, lat: 60, span: 110}, to: {lon: 128, lat: 64, span: 60}, t0: 0, dur: 3}
+    elements:
+      - {type: region, set: countries, names: [Россия], style: outline, t0: 0.2}
+      - {type: region, set: provinces, names: [Якутия], t0: 1.6, label: "Якутия", labelAt: [139, 65.5], spotlight: 0.45}
+      - {type: river, names: [Lena], t0: 3.2, dur: 2}
+      - {type: label, lon: 120, lat: 66.5, text: "р. Лена", size: 40, color: white, italic: true, t0: 4.2}
+
+  - id: m03
+    type: map
+    dur: 7
+    tint: ice
+    provinces: [RUS]
+    transition: {kind: cut}
+    cue: "And here, in a village called Oymyakon, winter goes below minus sixty."
+    cam: {from: {lon: 128, lat: 64, span: 60}, to: {lon: 139, lat: 63, span: 20}, t0: 0, dur: 2.5}
+    elements:
+      - {type: region, set: provinces, names: [RU-SA], style: hatch, t0: 0, sfx: false}
+      - {type: pin, lon: 129.73, lat: 62.03, label: "Якутск", side: left, t0: 1.2}
+      - {type: route, points: [[129.73, 62.03], [143.15, 63.46]], t0: 2.0, dur: 1.4, width: 6}
+      - {type: pin, lon: 143.15, lat: 63.46, label: "Оймякон", t0: 3.3}
+      - {type: temp, lon: 143.15, lat: 63.46, dy: 170, to: -60, t0: 3.9}
+      - {type: plaque, text: "Рекорд: −67,7 °C", x: 1180, y: 900, size: 54, t0: 5.2}

@@ -13,6 +13,10 @@ Renderers (shot.type):
   paper        Remotion "Paper" composition, elements from the shot
   remotion     any Remotion composition by id (shot.comp) with shot.props
   hyperframes  a HyperFrames registry block (shot.block) or a custom html (shot.html)
+  map          Remotion "Map": animated paper-archive map (Natural Earth borders), see docs/map.md
+
+Sound effects: map shots get automatic cues (camera move -> whoosh, region -> pop, river/route -> swish,
+pin -> pop, temp -> thud); any shot can add `sfx: [{t, sound, vol}]` or turn them off with `sfx: false`.
 
 Every shot is rendered to cache/<id>-<hash>.mp4 (1920x1080, 30 fps, silent);
 a shot is re-rendered only when its spec or source files change.
@@ -165,9 +169,10 @@ def render(p: Project, only: list[str] | None = None):
             continue
         todo.append(s)
         t = s["type"]
-        if t in ("paper", "remotion"):
-            comp = "Paper" if t == "paper" else s["comp"]
-            props = {"dur": s["dur"], **({k: s[k] for k in ("elements", "tint", "push") if k in s} if t == "paper" else s.get("props", {}))}
+        if t in ("paper", "remotion", "map"):
+            comp = {"paper": "Paper", "map": "Map"}.get(t) or s["comp"]
+            keys = {"paper": ("elements", "tint", "push"), "map": ("cam", "elements", "tint", "drift", "provinces", "rivers")}.get(t)
+            props = {"dur": s["dur"], **({k: s[k] for k in keys if k in s} if keys else s.get("props", {}))}
             remotion_jobs.append({"id": s["id"], "comp": comp, "props": props, "out": str(out)})
         elif t == "footage":
             render_footage(p, s, out); print("rendered", s["id"])
@@ -187,6 +192,39 @@ def render(p: Project, only: list[str] | None = None):
     print(f"{len(todo)} shot(s) rendered, {len(p.shots) - len(todo)} from cache")
 
 
+# ---------- sound effects ----------
+
+SFX_DIR = ROOT / "sfx"
+AUTO_SFX = {"region": "pop", "river": "swish", "route": "swish", "pin": "pop", "temp": "thud", "label": "tick", "plaque": "tick"}
+
+
+def shot_cues(s: dict) -> list[tuple[float, str, float]]:
+    """Sound cues (time from shot start, sound, volume) for one shot."""
+    if s.get("sfx") is False:
+        return []
+    cues = []
+    if s["type"] == "map":
+        cam = s.get("cam", {})
+        if "from" in cam:
+            cues.append((max(float(cam.get("t0", 0)) - 0.15, 0), "whoosh", 0.8))
+        for k in cam.get("keys", [])[:-1]:
+            cues.append((max(float(k["t"]) - 0.15, 0), "whoosh", 0.8))
+        for e in s.get("elements", []):
+            snd = e.get("sfx", AUTO_SFX.get(e["type"]))
+            if e["type"] == "region" and e.get("style") == "outline" and "sfx" not in e:
+                snd = "swish"
+            if snd:
+                cues.append((float(e.get("t0", 0)), snd, float(e.get("sfx_vol", 0.7))))
+    for c in s.get("sfx") or []:
+        cues.append((float(c["t"]), c["sound"], float(c.get("vol", 0.8))))
+    return cues
+
+
+def sfx_file(p: Project, name: str) -> Path:
+    f = SFX_DIR / f"{name}.wav"
+    return f if f.exists() else p.src(name)
+
+
 def leak_clip(p: Project, dur: float) -> Path:
     s = {"id": "_leak", "type": "hyperframes", "block": "organic-light-leak-overlay", "dur": dur}
     out = p.shot_path(s)
@@ -198,7 +236,7 @@ def leak_clip(p: Project, dur: float) -> Path:
 def assemble(p: Project) -> Path:
     """Join shots with per-shot transitions (shot.transition = how this shot enters)."""
     inputs, chain, length = [], [], 0.0
-    leaks = []
+    leaks, cues = [], []
     for i, s in enumerate(p.shots):
         inputs += ["-i", str(p.shot_path(s))]
         d = float(s["dur"])
@@ -208,6 +246,7 @@ def assemble(p: Project) -> Path:
         if i == 0:
             prev = "[n0]"
             length = d
+            cues += [(t, snd, v) for t, snd, v in shot_cues(s)]
             continue
         lbl = f"[v{i}]"
         if kind == "cut":  # a one-frame xfade keeps every join on the same timebase
@@ -217,6 +256,7 @@ def assemble(p: Project) -> Path:
             if kind == "leak":
                 td = float(tr.get("dur", 0.4))
             off = length - td
+            cues += [(off + t, snd, v) for t, snd, v in shot_cues(s)]
             chain.append(f"{prev}[n{i}]xfade=transition={xk}:duration={td}:offset={off:.3f}{lbl}")
             cut_at = off + td / 2
             length = off + d
@@ -237,15 +277,20 @@ def assemble(p: Project) -> Path:
     # audio: optional narration/music/sfx list
     a_inputs, a_labels = [], []
     k = len(inputs) // 2
-    for a in p.spec.get("audio", []):
+    sv = float(p.spec.get("sfx_volume", 0.5))
+    tracks = list(p.spec.get("audio", []))
+    tracks += [{"src": str(sfx_file(p, snd)), "start": t, "gain": v * sv} for t, snd, v in cues if t < length]
+    for a in tracks:
         a_inputs += ["-i", str(p.src(a["src"]))]
         delay = int(float(a.get("start", 0)) * 1000)
         chain.append(f"[{k}:a]adelay={delay}|{delay},volume={a.get('gain', 1.0)}[a{k}]")
         a_labels.append(f"[a{k}]")
         k += 1
     maps = ["-map", final]
+    # loudness-normalise a real mix; a sound-effects-only test keeps its levels
+    master = "loudnorm=I=-14:TP=-1.5" if p.spec.get("audio") else "alimiter=limit=0.9"
     if a_labels:
-        chain.append(f"{''.join(a_labels)}amix=inputs={len(a_labels)}:normalize=0,loudnorm=I=-14:TP=-1.5,atrim=duration={length:.3f}[aout]")
+        chain.append(f"{''.join(a_labels)}amix=inputs={len(a_labels)}:normalize=0,{master},apad,atrim=duration={length:.3f}[aout]")
         maps += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k"]
     out = p.out / f"{p.spec.get('project', 'video')}.mp4"
     graph = ";".join(chain) if chain else "[0:v]null[vout]"

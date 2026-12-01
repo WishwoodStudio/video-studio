@@ -2,9 +2,23 @@
   "name": "video-studio",
   "private": true,
   "type": "module",
-  "scripts": {"render": "python3 tools/render_shot.py"},
+  "scripts": {
+    "render": "python3 tools/render_shot.py"
+  },
   "dependencies": {
-    "remotion": "4.0.548", "@remotion/cli": "4.0.548", "@remotion/bundler": "4.0.548", "@remotion/renderer": "4.0.548",
-    "react": "19.2.0", "react-dom": "19.2.0", "hyperframes": "0.10.4", "@fontsource/oswald": "5.2.8", "yaml": "2.8.1"
+    "@fontsource/oswald": "5.2.8",
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@types/d3-geo": "3.1.1",
+    "d3-geo": "3.1.1",
+    "hyperframes": "0.10.4",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548",
+    "topojson-client": "3.1.0",
+    "topojson-server": "3.0.1",
+    "topojson-simplify": "3.0.3",
+    "yaml": "2.8.1"
   }
 }
