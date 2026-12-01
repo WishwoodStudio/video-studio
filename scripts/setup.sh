@@ -1,0 +1,8 @@
+#!/bin/bash
+# Cloud environment setup script (paste into the environment's setup script).
+# Installs yt-dlp, faster-whisper, Remotion and HyperFrames into /opt/studio.
+pip install -q yt-dlp faster-whisper pyyaml pillow || true
+mkdir -p /opt/studio && cd /opt/studio
+[ -f package.json ] || npm init -y >/dev/null
+npm i --no-audit --no-fund remotion@4.0.548 @remotion/cli@4.0.548 @remotion/bundler@4.0.548 @remotion/renderer@4.0.548 react@19 react-dom@19 hyperframes@0.10.4 @fontsource/oswald || true
+echo 'export REMOTION_CHROME=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell' > /etc/profile.d/studio.sh

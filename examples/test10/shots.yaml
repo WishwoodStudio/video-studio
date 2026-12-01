@@ -1,0 +1,91 @@
+# Test of the shot router: 10 shots, 5 renderer paths, 4 transition kinds.
+project: test10
+assets: assets
+shots:
+  - id: s01
+    type: hyperframes
+    block: world-map
+    dur: 5
+    cue: "from one of the hottest places on Earth to one of the coldest"
+
+  - id: s02
+    type: footage
+    src: pixabay_video_43348.mp4
+    in: 2
+    dur: 4
+    grade: cold
+    transition: {kind: fade, dur: 0.6}
+    cue: "Yakutia: taiga and frozen rivers"
+
+  - id: s03
+    type: paper
+    dur: 6
+    tint: ice
+    transition: {kind: leak}
+    elements:
+      - {type: photo, src: marsden.jpg, x: 120, y: 150, w: 760, rot: -5, bw: true, caption: "Якутск, 1891"}
+      - {type: photo, src: oym1.jpg, x: 760, y: 330, w: 700, rot: 4, delay: 10, caption: "Оймякон, наши дни"}
+      - {type: icon, name: thermometer, x: 1450, y: 90, size: 330, delay: 25}
+      - {type: counter, to: -46, suffix: "°C", x: 1400, y: 440, size: 190, delay: 35}
+      - {type: plaque, text: "Средний январь\nв Оймяконе", x: 1370, y: 680, size: 58, delay: 60}
+      - {type: edge, color: white}
+
+  - id: s04
+    type: still
+    src: marsden.jpg
+    move: push_in
+    grade: bw
+    dur: 4
+    transition: {kind: fade, dur: 0.5}
+
+  - id: s05
+    type: footage
+    src: pixabay_video_4108.mp4
+    in: 5
+    dur: 3.5
+    speed: 0.8
+    grade: archive
+    transition: {kind: cut}
+
+  - id: s06
+    type: remotion
+    comp: Balagan
+    dur: 7
+    transition: {kind: wipeleft, dur: 0.5}
+
+  - id: s07
+    type: paper
+    dur: 4.5
+    tint: fire
+    transition: {kind: fade, dur: 0.4}
+    elements:
+      - {type: icon, name: fire, x: 250, y: 300, size: 380, color: fire}
+      - {type: icon, name: cow, x: 700, y: 360, size: 300, color: fire, delay: 12}
+      - {type: plaque, text: "Тепло давали\nогонь и коровы", x: 1100, y: 380, size: 80, color: fire, delay: 25}
+
+  - id: s08
+    type: footage
+    src: pixabay_video_340308.mp4
+    in: 4
+    dur: 4
+    grade: warm
+    transition: {kind: leak}
+    cue: "Gulf: camels at sunset (callback to Ep.01)"
+
+  - id: s09
+    type: footage
+    src: pixabay_video_311900.mp4
+    in: 1
+    dur: 3.5
+    focus: [0.5, 0.55]
+    grade: warm
+    transition: {kind: cut}
+    cue: "vertical source, cover-cropped to 16:9"
+
+  - id: s10
+    type: still
+    src: oym1.jpg
+    move: pan_right
+    grade: cold
+    dur: 4.5
+    transition: {kind: fadeblack, dur: 0.8}

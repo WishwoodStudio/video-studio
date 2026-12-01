@@ -1,0 +1,10 @@
+{
+  "name": "video-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {"render": "python3 tools/render_shot.py"},
+  "dependencies": {
+    "remotion": "4.0.548", "@remotion/cli": "4.0.548", "@remotion/bundler": "4.0.548", "@remotion/renderer": "4.0.548",
+    "react": "19.2.0", "react-dom": "19.2.0", "hyperframes": "0.10.4", "@fontsource/oswald": "5.2.8", "yaml": "2.8.1"
+  }
+}
