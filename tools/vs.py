@@ -71,6 +71,8 @@ class Project:
             if k in s and self.src(s[k]).exists():
                 st = self.src(s[k]).stat()
                 h.update(f"{st.st_size}:{st.st_mtime}".encode())
+        if "under" in s and self.src(s["under"]["src"]).exists():
+            h.update(str(self.src(s["under"]["src"]).stat().st_mtime).encode())
         for e in s.get("elements", []):
             if "src" in e and self.src(e["src"]).exists():
                 h.update(str(self.src(e["src"]).stat().st_mtime).encode())
@@ -171,7 +173,7 @@ def render(p: Project, only: list[str] | None = None):
         t = s["type"]
         if t in ("paper", "remotion", "map"):
             comp = {"paper": "Paper", "map": "Map"}.get(t) or s["comp"]
-            keys = {"paper": ("elements", "tint", "push"), "map": ("cam", "elements", "tint", "drift", "provinces", "rivers")}.get(t)
+            keys = {"paper": ("elements", "tint", "push", "under"), "map": ("cam", "elements", "tint", "drift", "provinces", "rivers")}.get(t)
             props = {"dur": s["dur"], **({k: s[k] for k in keys if k in s} if keys else s.get("props", {}))}
             remotion_jobs.append({"id": s["id"], "comp": comp, "props": props, "out": str(out)})
         elif t == "footage":
@@ -209,6 +211,8 @@ def shot_cues(s: dict) -> list[tuple[float, str, float]]:
             cues.append((max(float(cam.get("t0", 0)) - 0.15, 0), "whoosh", 0.8))
         for k in cam.get("keys", [])[:-1]:
             cues.append((max(float(k["t"]) - 0.15, 0), "whoosh", 0.8))
+        if "under" in s and self.src(s["under"]["src"]).exists():
+            h.update(str(self.src(s["under"]["src"]).stat().st_mtime).encode())
         for e in s.get("elements", []):
             snd = e.get("sfx", AUTO_SFX.get(e["type"]))
             if e["type"] == "region" and e.get("style") == "outline" and "sfx" not in e:
@@ -239,10 +243,12 @@ def assemble(p: Project) -> Path:
     leaks, cues = [], []
     for i, s in enumerate(p.shots):
         inputs += ["-i", str(p.shot_path(s))]
-        d = float(s["dur"])
+        # work in whole frames: every shot is padded/trimmed to exactly n frames, so offsets never drift
+        nfr = max(1, round(float(s["dur"]) * FPS))
+        d = nfr / FPS
         tr = s.get("transition", {"kind": "cut"}) if i else {"kind": "cut"}
-        kind, td = tr.get("kind", "cut"), float(tr.get("dur", 0.5))
-        chain.append(f"[{i}:v]settb=AVTB,fps={FPS},setpts=PTS-STARTPTS,format=yuv420p[n{i}]")
+        kind, td = tr.get("kind", "cut"), round(float(tr.get("dur", 0.5)) * FPS) / FPS
+        chain.append(f"[{i}:v]settb=AVTB,fps={FPS},setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2,trim=end_frame={nfr},setpts=PTS-STARTPTS,format=yuv420p[n{i}]")
         if i == 0:
             prev = "[n0]"
             length = d
@@ -254,10 +260,10 @@ def assemble(p: Project) -> Path:
         if True:
             xk = "fade" if kind == "leak" else kind
             if kind == "leak":
-                td = float(tr.get("dur", 0.4))
+                td = round(float(tr.get("dur", 0.4)) * FPS) / FPS
             off = length - td
             cues += [(off + t, snd, v) for t, snd, v in shot_cues(s)]
-            chain.append(f"{prev}[n{i}]xfade=transition={xk}:duration={td}:offset={off:.3f}{lbl}")
+            chain.append(f"{prev}[n{i}]xfade=transition={xk}:duration={td}:offset={off:.6f}{lbl}")
             cut_at = off + td / 2
             length = off + d
         if kind == "leak":

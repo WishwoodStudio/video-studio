@@ -91,10 +91,10 @@ export const DashArrow: React.FC<{d: string; label?: string; lx?: number; ly?: n
 };
 
 // Count-up number
-export const Counter: React.FC<{from: number; to: number; x: number; y: number; suffix?: string; delay?: number; size?: number; color?: string}> = ({from, to, x, y, suffix = '', delay = 0, size = 220, color = C.white}) => {
+export const Counter: React.FC<{from: number; to: number; x: number; y: number; suffix?: string; delay?: number; size?: number; color?: string; sep?: boolean}> = ({from, to, x, y, suffix = '', delay = 0, size = 220, color = C.white, sep}) => {
   const f = useCurrentFrame();
   const v = interpolate(f - delay, [0, 40], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: (t) => 1 - Math.pow(1 - t, 3)});
-  return <div style={{position: 'absolute', left: x, top: y, fontFamily: FONT, fontWeight: 700, fontSize: size, color, lineHeight: 1, textShadow: `8px 8px 0 ${C.ink}`}}>{v < 0 ? '−' : ''}{Math.abs(Math.round(v))}{suffix}</div>;
+  return <div style={{position: 'absolute', left: x, top: y, fontFamily: FONT, fontWeight: 700, fontSize: size, color, lineHeight: 1, textShadow: `8px 8px 0 ${C.ink}`}}>{v < 0 ? '−' : ''}{sep ? Math.abs(Math.round(v)).toLocaleString('en-US') : Math.abs(Math.round(v))}{suffix}</div>;
 };
 
 // Paper-cut snow drift / grass silhouette along the bottom or top edge

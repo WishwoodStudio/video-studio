@@ -1,0 +1,2341 @@
+project: ep01_v7
+assets: assets
+sfx_volume: 0.35
+audio:
+- src: vo/hook_A1.mp3
+  start: 0.0
+  gain: 1.0
+- src: vo/ch1_boat.mp3
+  start: 36.906
+  gain: 1.0
+- src: vo/ch2_house.mp3
+  start: 83.242
+  gain: 1.0
+- src: vo/ch3_escape.mp3
+  start: 185.898
+  gain: 1.0
+- src: vo/ch4_sea.mp3
+  start: 258.565
+  gain: 1.0
+- src: vo/ch5_switch.mp3
+  start: 350.511
+  gain: 1.0
+- src: vo/ch6_answer.mp3
+  start: 388.462
+  gain: 1.0
+- src: vo/ch7_outro.mp3
+  start: 432.63
+  gain: 1.0
+- src: /home/user/video-studio/episodes/ep01v7/build/music.wav
+  start: 0
+  gain: 1.0
+shots:
+- id: s000
+  type: paper
+  elements:
+  - type: plaque
+    text: Summer 1935
+    x: 120
+    y: 820
+    size: 76
+    color: fire
+    delay: 21
+  under:
+    src: px_383541.mp4
+    from: 1
+    dim: 0.1
+    filter: sepia(0.25) saturate(1.1)
+  dur: 2.533333
+  at: 0.0
+- id: s001
+  type: paper
+  elements: []
+  under:
+    src: k_rope.mp4
+    dim: 0.05
+    push: 0.04
+  dur: 3.666667
+  at: 2.5
+- id: s002
+  type: paper
+  elements:
+  - type: timer
+    x: 1500
+    y: 70
+    from: 52
+    to: 61
+    dur: 1.45
+    size: 320
+    warnAt: 60
+    delay: 11
+  under:
+    src: k_dive.mp4
+    dim: 0.05
+    push: 0.03
+  dur: 3.0
+  at: 6.14
+- id: s003
+  type: paper
+  elements:
+  - type: timer
+    x: 1500
+    y: 70
+    from: 84
+    to: 92
+    dur: 1.6
+    size: 320
+    warnAt: 60
+    delay: 0
+  under:
+    src: px_37712.mp4
+    from: 3
+    dim: 0.15
+  dur: 1.8
+  at: 9.1
+- id: s004
+  type: map
+  cam:
+    ease: inOut
+    keys:
+    - t: 0
+      lon: 54
+      lat: 26
+      span: 40
+    - t: 2.0
+      lon: 55.27
+      lat: 25.2
+      span: 6
+  elements:
+  - type: region
+    set: countries
+    names:
+    - ARE
+    style: glow
+    t0: 0.32
+  - type: pin
+    lon: 55.27
+    lat: 25.2
+    label: Dubai
+    t0: 0.72
+  - type: label
+    lon: 53.2
+    lat: 26.6
+    text: The Gulf
+    size: 46
+    color: white
+    italic: true
+    t0: 0.12
+  tint: fire
+  dur: 2.8
+  at: 10.88
+- id: s005
+  type: paper
+  elements:
+  - type: icon
+    name: fan
+    x: 260
+    y: 330
+    size: 330
+    color: fire
+    delay: 5
+  - type: strike
+    x: 250
+    y: 320
+    w: 350
+    h: 350
+    delay: 17
+  - type: icon
+    name: ice
+    x: 795
+    y: 330
+    size: 330
+    color: ice
+    delay: 38
+  - type: strike
+    x: 785
+    y: 320
+    w: 350
+    h: 350
+    delay: 50
+  - type: icon
+    name: bulb
+    x: 1330
+    y: 330
+    size: 330
+    color: fire
+    delay: 74
+  - type: strike
+    x: 1320
+    y: 320
+    w: 350
+    h: 350
+    delay: 107
+  dur: 5.0
+  at: 13.62
+- id: s006
+  type: paper
+  elements:
+  - type: grid
+    x: 150
+    y: 150
+    n: 70
+    cols: 14
+    size: 95
+    gap: 15
+    name: person
+    every: 1
+    color: fire
+    delay: 3
+  - type: counter
+    from: 0
+    to: 70000
+    sep: true
+    suffix: +
+    x: 560
+    y: 760
+    size: 200
+    delay: 42
+  dur: 2.633333
+  at: 18.6
+- id: s007
+  type: still
+  src: c_Arab_pearl_divers_in_the_Persian_Gulf.jpg
+  move: push_in
+  grade: bw
+  elements: []
+  dur: 3.266667
+  at: 21.2
+- id: s008
+  type: still
+  src: g_oyster_hands.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 1.8
+  at: 24.44
+- id: s009
+  type: paper
+  elements:
+  - type: icon
+    name: pearl
+    x: 420
+    y: 330
+    size: 360
+    color: ice
+    delay: 3
+  - type: arrow
+    d: M820,510 L1080,510
+    delay: 12
+  - type: icon
+    name: coins
+    x: 1150
+    y: 300
+    size: 400
+    color: fire
+    delay: 21
+  tint: fire
+  dur: 1.733333
+  at: 26.2
+- id: s010
+  type: still
+  src: g_dhow_wreck.jpg
+  move: pull_out
+  grade: warm
+  elements: []
+  dur: 2.733333
+  at: 27.9
+- id: s011
+  type: paper
+  elements:
+  - type: strike
+    x: 560
+    y: 180
+    w: 800
+    h: 720
+    delay: 60
+  under:
+    src: px_124947.mp4
+    from: 2
+    dim: 0.1
+  dur: 3.6
+  at: 30.6
+- id: s012
+  type: paper
+  elements:
+  - type: icon
+    name: pearl
+    x: 760
+    y: 300
+    size: 400
+    color: ice
+    delay: 4
+  - type: icon
+    name: question
+    x: 1120
+    y: 200
+    size: 360
+    color: fire
+    delay: 19
+  dur: 3.033333
+  at: 34.18
+- id: s013
+  type: footage
+  src: px_223459.mp4
+  in: 3
+  grade: warm
+  speed: 1.0
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 1.833333
+  at: 36.91
+- id: s014
+  type: paper
+  elements:
+  - type: photo
+    src: g_rashid_dusk.jpg
+    x: 260
+    y: 140
+    w: 1000
+    rot: -3
+    delay: 0
+  - type: plaque
+    text: Rashid, 12
+    x: 1240
+    y: 760
+    size: 72
+    color: fire
+    delay: 6
+  dur: 1.6
+  at: 38.69
+- id: s015
+  type: paper
+  elements:
+  - type: plaque
+    text: Salem
+    x: 120
+    y: 800
+    size: 72
+    color: fire
+    delay: 41
+  under:
+    src: g_salem_surface.jpg
+    dim: 0.0
+    push: 0.08
+  dur: 3.3
+  at: 40.25
+- id: s016
+  type: paper
+  elements:
+  - type: icon
+    name: sun
+    x: 300
+    y: 300
+    size: 340
+    color: fire
+    delay: 2
+  - type: icon
+    name: thermometer
+    x: 860
+    y: 260
+    size: 380
+    color: fire
+    delay: 32
+  - type: counter
+    from: 25
+    to: 40
+    suffix: °C
+    x: 1260
+    y: 380
+    size: 220
+    color: fire
+    delay: 44
+  tint: fire
+  dur: 3.1
+  at: 43.53
+- id: s017
+  type: still
+  src: g_sweat.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 2.9
+  at: 46.61
+- id: s018
+  type: footage
+  src: px_225763.mp4
+  in: 3
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 3.166667
+  at: 49.45
+- id: s019
+  type: paper
+  elements:
+  - type: icon
+    name: wave
+    x: 250
+    y: 330
+    size: 340
+    color: ice
+    delay: 3
+  - type: counter
+    from: 25
+    to: 33
+    suffix: °C
+    x: 700
+    y: 380
+    size: 220
+    color: fire
+    delay: 30
+  - type: icon
+    name: bath
+    x: 1330
+    y: 310
+    size: 360
+    color: fire
+    delay: 72
+  tint: fire
+  dur: 4.1
+  at: 52.6
+- id: s020
+  type: still
+  src: g_coast_porter.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 3.5
+  at: 56.65
+- id: s021
+  type: footage
+  src: px_12221.mp4
+  in: 1
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 4.433333
+  at: 60.15
+- id: s022
+  type: paper
+  elements:
+  - type: icon
+    name: drop
+    x: 330
+    y: 320
+    size: 340
+    color: ice
+    delay: 5
+  - type: strike
+    x: 320
+    y: 310
+    w: 360
+    h: 360
+    delay: 38
+  - type: icon
+    name: thermometer
+    x: 1100
+    y: 300
+    size: 380
+    color: fire
+    delay: 61
+  - type: arrow
+    d: M1560,820 L1560,300
+    color: '#ff7a2f'
+    delay: 110
+  tint: fire
+  dur: 5.766667
+  at: 64.55
+- id: s023
+  type: paper
+  elements:
+  - type: months
+    x: 190
+    y: 380
+    hi:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    every: 4
+    cell: 115
+    delay: 70
+  tint: fire
+  dur: 4.633333
+  at: 70.25
+- id: s024
+  type: still
+  src: g_rooftops.jpg
+  move: pan_left
+  grade: warm
+  elements: []
+  dur: 3.0
+  at: 74.87
+- id: s025
+  type: paper
+  elements:
+  - type: icon
+    name: tower
+    x: 260
+    y: 330
+    size: 360
+    color: ice
+    delay: 32
+  - type: icon
+    name: camel
+    x: 780
+    y: 330
+    size: 360
+    color: fire
+    delay: 47
+  - type: icon
+    name: boat
+    x: 1300
+    y: 330
+    size: 360
+    color: ice
+    delay: 62
+  dur: 5.7
+  at: 77.83
+- id: s026
+  type: still
+  src: g_night_town.jpg
+  move: push_in
+  grade: natural
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 2.433333
+  at: 83.24
+- id: s027
+  type: paper
+  elements:
+  - type: photo
+    src: g_mariam_door.jpg
+    x: 640
+    y: 120
+    w: 1000
+    rot: 3
+    delay: 2
+  - type: plaque
+    text: Mariam
+    x: 300
+    y: 760
+    size: 72
+    color: fire
+    delay: 29
+  dur: 3.0
+  at: 85.62
+- id: s028
+  type: still
+  src: g_mariam_sleep.jpg
+  move: pan_up
+  grade: natural
+  elements: []
+  dur: 2.866667
+  at: 88.6
+- id: s029
+  type: still
+  src: g_barjeel.jpg
+  move: pan_up
+  grade: warm
+  elements: []
+  dur: 3.166667
+  at: 91.42
+- id: s030
+  type: paper
+  elements:
+  - type: icon
+    name: thermometer
+    x: 380
+    y: 260
+    size: 400
+    color: ice
+    delay: 7
+  - type: counter
+    from: 0
+    to: -10
+    suffix: °
+    x: 860
+    y: 360
+    size: 260
+    color: ice
+    delay: 61
+  - type: text
+    text: up to
+    x: 870
+    y: 290
+    size: 56
+    delay: 55
+  tint: ice
+  dur: 3.8
+  at: 94.56
+- id: s031
+  type: still
+  src: g_siesta.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 4.133333
+  at: 98.34
+- id: s032
+  type: paper
+  elements:
+  - type: icon
+    name: plug
+    x: 560
+    y: 300
+    size: 360
+    color: fire
+    delay: 74
+  - type: strike
+    x: 550
+    y: 290
+    w: 380
+    h: 380
+    delay: 113
+  - type: counter
+    from: 0
+    to: 0
+    suffix: ' W'
+    x: 1100
+    y: 380
+    size: 220
+    delay: 113
+  dur: 5.1
+  at: 102.44
+- id: s033
+  type: paper
+  elements:
+  - type: plaque
+    text: Barjeel
+    x: 100
+    y: 820
+    size: 80
+    color: fire
+    delay: 9
+  under:
+    src: c_Wind_Tower_Dubai.jpg
+    dim: 0.0
+    push: 0.08
+  dur: 1.766667
+  at: 107.5
+- id: s034
+  type: paper
+  elements:
+  - type: barjeel
+    mode: top
+    tWalls: 2
+    tDown: 53
+  tint: ice
+  dur: 5.733333
+  at: 109.24
+- id: s035
+  type: paper
+  elements:
+  - type: barjeel
+    mode: section
+    tWalls: 8
+    tDown: 71
+    tUp: 26522
+  tint: ice
+  dur: 5.2
+  at: 114.92
+- id: s036
+  type: paper
+  elements:
+  - type: barjeel
+    mode: section
+    tWalls: 0
+    tDown: 0
+    tUp: 27
+  tint: ice
+  dur: 4.133333
+  at: 120.1
+- id: s037
+  type: still
+  src: g_cloth_window.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 4.4
+  at: 124.2
+- id: s038
+  type: paper
+  elements:
+  - type: barjeel
+    mode: chimney
+    tWalls: 0
+    tDown: 145
+    tUp: 43
+  tint: fire
+  dur: 5.466667
+  at: 128.58
+- id: s039
+  type: footage
+  src: dv_mudtown.mp4
+  in: 0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 4.333333
+  at: 134.0
+- id: s040
+  type: still
+  src: g_coral_build.jpg
+  move: pan_left
+  grade: warm
+  elements: []
+  dur: 2.733333
+  at: 138.3
+- id: s041
+  type: paper
+  elements:
+  - type: photo
+    src: g_courtyard.jpg
+    x: 1000
+    y: 140
+    w: 760
+    rot: 4
+    delay: 0
+  - type: icon
+    name: pearl
+    x: 180
+    y: 200
+    size: 240
+    color: ice
+    delay: 48
+  - type: arrow
+    d: M300,480 L300,640
+    delay: 57
+  - type: text
+    text: 'crushed shells
+
+      = mortar'
+    x: 140
+    y: 680
+    size: 60
+    delay: 60
+  dur: 2.766667
+  at: 141.0
+- id: s042
+  type: still
+  src: g_alley_boy.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 4.933333
+  at: 143.74
+- id: s043
+  type: still
+  src: c_Barasti.jpg
+  move: push_in
+  grade: bw
+  elements: []
+  dur: 2.9
+  at: 148.62
+- id: s044
+  type: paper
+  elements:
+  - type: plaque
+    text: Arish
+    x: 100
+    y: 820
+    size: 80
+    color: fire
+    delay: 39
+  under:
+    src: dvx_huts.mp4
+    dim: 0.0
+    filter: brightness(1.7) sepia(0.35) contrast(1.05) saturate(0.6)
+  dur: 4.066667
+  at: 151.5
+- id: s045
+  type: still
+  src: g_arish.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 2.766667
+  at: 155.52
+- id: s046
+  type: footage
+  src: px_132750.mp4
+  in: 4
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 2.066667
+  at: 158.26
+- id: s047
+  type: still
+  src: g_mariam_splash.jpg
+  move: push_in
+  grade: warm
+  sfx:
+  - t: 0.9
+    sound: snd/splash.mp3
+    vol: 0.6
+  elements: []
+  dur: 3.7
+  at: 160.3
+- id: s048
+  type: paper
+  elements:
+  - type: icon
+    name: clock
+    x: 760
+    y: 260
+    size: 420
+    color: fire
+    delay: 7
+  dur: 1.733333
+  at: 163.96
+- id: s049
+  type: footage
+  src: px_7455.mp4
+  in: 2
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 3.1
+  at: 165.68
+- id: s050
+  type: still
+  src: g_street.jpg
+  move: pan_left
+  grade: warm
+  elements: []
+  dur: 2.833333
+  at: 168.74
+- id: s051
+  type: paper
+  elements:
+  - type: icon
+    name: clock
+    x: 400
+    y: 250
+    size: 460
+    color: fire
+    delay: 2
+  - type: text
+    text: 12:00 – 16:00
+    x: 980
+    y: 360
+    size: 120
+    delay: 11
+  - type: icon
+    name: mat
+    x: 1060
+    y: 560
+    size: 300
+    color: ice
+    delay: 59
+  tint: fire
+  dur: 3.8
+  at: 171.52
+- id: s052
+  type: still
+  src: g_door_light.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 4.266667
+  at: 175.3
+- id: s053
+  type: still
+  src: g_women_shade.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 1.966667
+  at: 179.54
+- id: s054
+  type: footage
+  src: dv_camel_sil.mp4
+  in: 0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 4.733333
+  at: 181.48
+- id: s055
+  type: footage
+  src: dv_caravan.mp4
+  in: 0
+  grade: archive_lift
+  speed: 1.0
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 3.366667
+  at: 185.9
+- id: s056
+  type: paper
+  elements:
+  - type: icon
+    name: sun
+    x: 760
+    y: 160
+    size: 400
+    color: fire
+    delay: 2
+  - type: plaque
+    text: Al Maqidh
+    x: 640
+    y: 640
+    size: 110
+    color: fire
+    delay: 20
+  tint: fire
+  dur: 4.033333
+  at: 189.22
+- id: s057
+  type: map
+  cam:
+    ease: inOut
+    from:
+      lon: 55.27
+      lat: 25.2
+      span: 5
+    to:
+      lon: 55.7
+      lat: 25.0
+      span: 3.4
+    t0: 0
+    dur: 1.5
+  elements:
+  - type: pin
+    lon: 55.27
+    lat: 25.2
+    label: Dubai
+    side: left
+    t0: 0.08
+  - type: route
+    points:
+    - - 55.27
+      - 25.2
+    - - 55.76
+      - 24.21
+    t0: 1.38
+    dur: 1.0
+  - type: pin
+    lon: 55.76
+    lat: 24.21
+    label: Al Ain
+    t0: 2.18
+  - type: route
+    points:
+    - - 55.27
+      - 25.2
+    - - 55.94
+      - 25.79
+    t0: 3.18
+    dur: 0.8
+  - type: pin
+    lon: 55.94
+    lat: 25.79
+    label: Ras Al Khaimah
+    t0: 3.78
+  - type: route
+    points:
+    - - 55.27
+      - 25.2
+    - - 56.33
+      - 25.12
+    t0: 4.28
+    dur: 0.7
+  - type: pin
+    lon: 56.33
+    lat: 25.12
+    label: Fujairah
+    t0: 4.88
+  tint: fire
+  dur: 5.966667
+  at: 193.22
+- id: s058
+  type: still
+  src: g_kids_oasis.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 1.466667
+  at: 199.16
+- id: s059
+  type: footage
+  src: px_7446.mp4
+  in: 1
+  grade: natural
+  speed: 1.0
+  elements: []
+  dur: 1.766667
+  at: 200.6
+- id: s060
+  type: still
+  src: g_mariam_coins.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 3.466667
+  at: 202.34
+- id: s061
+  type: still
+  src: g_coins_hand.jpg
+  move: pull_out
+  grade: warm
+  elements: []
+  dur: 3.133333
+  at: 205.76
+- id: s062
+  type: paper
+  elements:
+  - type: icon
+    name: sack
+    x: 200
+    y: 320
+    size: 260
+    color: fire
+    delay: 58
+  - type: icon
+    name: check
+    x: 260
+    y: 610
+    size: 150
+    color: ice
+    delay: 70
+  - type: icon
+    name: waterskin
+    x: 620
+    y: 320
+    size: 260
+    color: ice
+    delay: 88
+  - type: icon
+    name: check
+    x: 680
+    y: 610
+    size: 150
+    color: ice
+    delay: 100
+  - type: icon
+    name: compass
+    x: 1040
+    y: 320
+    size: 260
+    color: fire
+    delay: 114
+  - type: icon
+    name: check
+    x: 1100
+    y: 610
+    size: 150
+    color: ice
+    delay: 127
+  - type: icon
+    name: camel
+    x: 1460
+    y: 320
+    size: 260
+    color: fire
+    delay: 151
+  - type: icon
+    name: check
+    x: 1520
+    y: 610
+    size: 150
+    color: ice
+    delay: 166
+  dur: 6.0
+  at: 208.86
+- id: s063
+  type: still
+  src: g_mariam_camels.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 3.5
+  at: 214.82
+- id: s064
+  type: footage
+  src: px_112040.mp4
+  in: 2
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 3.833333
+  at: 218.3
+- id: s065
+  type: paper
+  elements:
+  - type: icon
+    name: hotel
+    x: 760
+    y: 260
+    size: 420
+    color: fire
+    delay: 3
+  - type: strike
+    x: 740
+    y: 240
+    w: 460
+    h: 460
+    delay: 15
+  dur: 2.266667
+  at: 222.1
+- id: s066
+  type: still
+  src: g_oasis_huts.jpg
+  move: pan_left
+  grade: warm
+  elements: []
+  dur: 2.633333
+  at: 224.32
+- id: s067
+  type: paper
+  elements:
+  - type: icon
+    name: pin
+    x: 560
+    y: 280
+    size: 360
+    color: fire
+    delay: 32
+  - type: icon
+    name: loop
+    x: 1000
+    y: 280
+    size: 380
+    color: ice
+    delay: 71
+  - type: counter
+    from: 1930
+    to: 1935
+    x: 980
+    y: 720
+    size: 120
+    delay: 77
+  dur: 4.933333
+  at: 226.92
+- id: s068
+  type: still
+  src: g_oasis_caravan.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 2.766667
+  at: 231.82
+- id: s069
+  type: footage
+  src: dv_camel_ride.mp4
+  in: 1
+  grade: archive
+  speed: 1.0
+  elements: []
+  dur: 3.433333
+  at: 234.56
+- id: s070
+  type: footage
+  src: dvx_camelcar.mp4
+  in: 1.0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 3.466667
+  at: 237.98
+- id: s071
+  type: still
+  src: g_landrover.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 1.866667
+  at: 241.4
+- id: s072
+  type: paper
+  elements:
+  - type: icon
+    name: camel
+    x: 220
+    y: 330
+    size: 300
+    color: fire
+    delay: 2
+  - type: arrow
+    d: M560,480 L760,480
+    delay: 11
+  - type: icon
+    name: car
+    x: 800
+    y: 330
+    size: 300
+    color: fire
+    delay: 20
+  - type: quote
+    x: 1180
+    y: 340
+    w: 620
+    text: old Uber system
+    cps: 14
+    size: 60
+    delay: 35
+  dur: 3.833333
+  at: 243.22
+- id: s073
+  type: paper
+  elements:
+  - type: icon
+    name: camel
+    x: 360
+    y: 320
+    size: 340
+    color: fire
+    delay: 5
+  - type: strike
+    x: 350
+    y: 310
+    w: 360
+    h: 360
+    delay: 29
+  - type: arrow
+    d: M800,500 L1100,500
+    delay: 71
+  - type: icon
+    name: boat
+    x: 1180
+    y: 300
+    size: 380
+    color: ice
+    delay: 89
+  dur: 2.9
+  at: 247.04
+- id: s074
+  type: map
+  cam:
+    ease: inOut
+    from:
+      lon: 55.3
+      lat: 25.0
+      span: 4
+    to:
+      lon: 54.8
+      lat: 25.6
+      span: 6
+    t0: 0
+    dur: 2.0
+  elements:
+  - type: pin
+    lon: 55.27
+    lat: 25.2
+    label: Dubai
+    side: left
+    t0: 0.05
+    sfx: false
+  - type: route
+    points:
+    - - 55.27
+      - 25.2
+    - - 54.0
+      - 26.1
+    t0: 1.1
+    dur: 1.4
+    dashed: true
+  - type: label
+    lon: 53.9
+    lat: 26.35
+    text: pearl banks
+    size: 44
+    color: white
+    italic: true
+    t0: 2.3
+  tint: ice
+  dur: 3.333333
+  at: 249.9
+- id: s075
+  type: still
+  src: g_aerial_reef.jpg
+  move: pull_out
+  grade: natural
+  elements: []
+  dur: 5.666667
+  at: 253.2
+- id: s076
+  type: still
+  src: g_farewell.jpg
+  move: pan_right
+  grade: warm
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 4.5
+  at: 258.56
+- id: s077
+  type: paper
+  elements:
+  - type: icon
+    name: boat
+    x: 300
+    y: 260
+    size: 380
+    color: ice
+    delay: 2
+  - type: plaque
+    text: 'Al Ghous
+
+      Al Kabir'
+    x: 800
+    y: 330
+    size: 110
+    color: fire
+    delay: 11
+  - type: months
+    x: 640
+    y: 720
+    hi:
+    - 6
+    - 7
+    - 8
+    - 9
+    every: 4
+    cell: 80
+    delay: 119
+  dur: 4.6
+  at: 263.02
+- id: s078
+  type: still
+  src: g_fleet_sea.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 3.3
+  at: 267.6
+- id: s079
+  type: paper
+  elements:
+  - type: icon
+    name: boat
+    x: 120
+    y: 380
+    size: 300
+    color: ice
+    delay: 1
+  - type: grid
+    x: 520
+    y: 230
+    n: 40
+    cols: 10
+    size: 95
+    gap: 16
+    name: person
+    every: 2
+    color: fire
+    delay: 19
+  dur: 5.666667
+  at: 270.88
+- id: s080
+  type: paper
+  elements:
+  - type: icon
+    name: boat
+    x: 760
+    y: 640
+    size: 400
+    color: ice
+    delay: 0
+  - type: icon
+    name: compass
+    x: 220
+    y: 160
+    size: 220
+    color: fire
+    delay: 6
+  - type: text
+    text: captain
+    x: 220
+    y: 390
+    size: 50
+    delay: 6
+  - type: icon
+    name: diver
+    x: 640
+    y: 160
+    size: 220
+    color: ice
+    delay: 81
+  - type: text
+    text: divers
+    x: 650
+    y: 390
+    size: 50
+    delay: 81
+  - type: icon
+    name: person
+    x: 1060
+    y: 160
+    size: 220
+    color: fire
+    delay: 108
+  - type: text
+    text: pullers
+    x: 1070
+    y: 390
+    size: 50
+    delay: 108
+  dur: 5.133333
+  at: 276.5
+- id: s081
+  type: still
+  src: g_naham.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 2.733333
+  at: 281.6
+- id: s082
+  type: paper
+  elements:
+  - type: icon
+    name: boat
+    x: 760
+    y: 640
+    size: 400
+    color: ice
+    delay: 0
+  - type: icon
+    name: compass
+    x: 120
+    y: 160
+    size: 180
+    color: fire
+    delay: 0
+  - type: icon
+    name: diver
+    x: 420
+    y: 160
+    size: 180
+    color: ice
+    delay: 0
+  - type: icon
+    name: person
+    x: 720
+    y: 160
+    size: 180
+    color: fire
+    delay: 0
+  - type: icon
+    name: note
+    x: 1020
+    y: 160
+    size: 180
+    color: ice
+    delay: 6
+  - type: icon
+    name: boy
+    x: 1320
+    y: 160
+    size: 220
+    color: fire
+    delay: 9
+  dur: 2.566667
+  at: 284.3
+- id: s083
+  type: footage
+  src: px_99385.mp4
+  in: 30
+  grade: natural
+  speed: 1.0
+  elements: []
+  dur: 3.133333
+  at: 286.82
+- id: s084
+  type: paper
+  elements:
+  - type: plaque
+    text: Fettam
+    x: 1300
+    y: 820
+    size: 76
+    color: fire
+    delay: 53
+  under:
+    src: g_salem_clip.jpg
+    dim: 0.0
+    push: 0.08
+  dur: 3.3
+  at: 289.93
+- id: s085
+  type: paper
+  elements:
+  - type: photo
+    src: c_The_Pearl_Fishery_in_the_Persian_Gulf_-_.jpg
+    x: 360
+    y: 60
+    w: 1200
+    rot: -2
+    bw: true
+    delay: 0
+  dur: 3.633333
+  at: 293.2
+- id: s086
+  type: still
+  src: g_diver_seabed.jpg
+  move: push_in
+  grade: natural
+  elements: []
+  dur: 2.733333
+  at: 296.81
+- id: s087
+  type: footage
+  src: px_48596.mp4
+  in: 2
+  grade: natural
+  speed: 1.0
+  elements: []
+  dur: 4.066667
+  at: 299.5
+- id: s088
+  type: paper
+  elements:
+  - type: timer
+    x: 760
+    y: 240
+    from: 0
+    to: 120
+    dur: 1.6
+    size: 420
+    color: ice
+    delay: 5
+  dur: 2.033333
+  at: 303.52
+- id: s089
+  type: paper
+  elements:
+  - type: icon
+    name: diver
+    x: 140
+    y: 200
+    size: 200
+    color: ice
+    delay: 2
+  - type: grid
+    x: 420
+    y: 200
+    n: 30
+    cols: 10
+    size: 110
+    gap: 18
+    name: drop
+    every: 2
+    color: ice
+    delay: 22
+  - type: plaque
+    text: 30–100 dives a day
+    x: 520
+    y: 760
+    size: 70
+    color: fire
+    delay: 94
+  dur: 4.866667
+  at: 305.55
+- id: s090
+  type: still
+  src: g_deck_men.jpg
+  move: pan_left
+  grade: warm
+  elements: []
+  dur: 2.666667
+  at: 310.37
+- id: s091
+  type: still
+  src: g_spring.jpg
+  move: push_in
+  grade: natural
+  elements: []
+  dur: 4.033333
+  at: 312.99
+- id: s092
+  type: footage
+  src: px_1085.mp4
+  in: 2
+  grade: natural
+  speed: 1.0
+  elements: []
+  dur: 3.2
+  at: 317.0
+- id: s093
+  type: paper
+  elements:
+  - type: icon
+    name: person
+    x: 260
+    y: 300
+    size: 360
+    color: fire
+    delay: 4
+  - type: plaque
+    text: Buti Al Mazrouei
+    x: 720
+    y: 360
+    size: 90
+    color: fire
+    delay: 13
+  - type: text
+    text: former pearl diver
+    x: 730
+    y: 500
+    size: 60
+    delay: 40
+  dur: 4.866667
+  at: 320.17
+- id: s094
+  type: paper
+  elements:
+  - type: quote
+    x: 280
+    y: 300
+    w: 1360
+    text: Some would survive, while others would die. It was hard.
+    who: Buti Al Mazrouei
+    cps: 17
+    size: 68
+    delay: 0
+  dur: 4.1
+  at: 324.99
+- id: s095
+  type: still
+  src: g_pearl_merchant.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 4.166667
+  at: 329.08
+- id: s096
+  type: paper
+  elements:
+  - type: grid
+    x: 180
+    y: 330
+    n: 4
+    cols: 4
+    size: 170
+    gap: 20
+    name: boat
+    every: 3
+    color: ice
+    delay: 3
+  - type: arrow
+    d: M960,420 L1080,420
+    delay: 30
+  - type: grid
+    x: 1110
+    y: 250
+    n: 8
+    cols: 4
+    size: 150
+    gap: 18
+    name: house
+    every: 2
+    color: fire
+    delay: 51
+  - type: icon
+    name: camel
+    x: 800
+    y: 700
+    size: 260
+    color: fire
+    delay: 99
+  dur: 4.5
+  at: 333.2
+- id: s097
+  type: still
+  src: g_cannon.jpg
+  move: push_in
+  grade: warm
+  sfx:
+  - t: 1.5
+    sound: snd/cannon.mp3
+    vol: 0.8
+  elements: []
+  dur: 4.033333
+  at: 337.66
+- id: s098
+  type: footage
+  src: px_132932.mp4
+  in: 2
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 2.366667
+  at: 341.66
+- id: s099
+  type: still
+  src: g_dhows_return.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 3.033333
+  at: 344.0
+- id: s100
+  type: still
+  src: g_homecoming.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 3.8
+  at: 347.0
+- id: s101
+  type: paper
+  elements:
+  - type: counter
+    from: 1935
+    to: 1961
+    x: 640
+    y: 300
+    size: 300
+    delay: 3
+  - type: plaque
+    text: Rashid, 38
+    x: 700
+    y: 680
+    size: 80
+    color: fire
+    delay: 84
+  transition:
+    kind: fade
+    dur: 0.3
+  tint: fire
+  dur: 4.266667
+  at: 350.51
+- id: s102
+  type: still
+  src: g_dewa.jpg
+  move: push_in
+  grade: warm
+  sfx:
+  - t: 2.6
+    sound: click
+    vol: 0.9
+  elements: []
+  dur: 4.0
+  at: 354.73
+- id: s103
+  type: paper
+  elements:
+  - type: grid
+    x: 210
+    y: 180
+    n: 21
+    cols: 7
+    size: 120
+    gap: 20
+    name: bulb
+    litName: bulbon
+    every: 2
+    color: fire
+    delay: 0
+  - type: grid
+    x: 1320
+    y: 300
+    n: 4
+    cols: 2
+    size: 170
+    gap: 30
+    name: factory
+    every: 4
+    color: ice
+    delay: 51
+  dur: 3.6
+  at: 358.69
+- id: s104
+  type: still
+  src: g_night_bulbs.jpg
+  move: push_in
+  grade: natural
+  elements: []
+  dur: 3.1
+  at: 362.27
+- id: s105
+  type: footage
+  src: dvx_street.mp4
+  in: 2.0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 1.9
+  at: 365.35
+- id: s106
+  type: still
+  src: g_typewriter.jpg
+  move: push_in
+  grade: warm
+  sfx:
+  - t: 0.6
+    sound: tick
+    vol: 0.6
+  elements: []
+  dur: 2.833333
+  at: 367.21
+- id: s107
+  type: paper
+  elements:
+  - type: quote
+    x: 200
+    y: 260
+    w: 1520
+    text: I am now one of the very few people in Dubai who does not have air conditioning in his office.
+    who: Dubai's police chief, 1963
+    cps: 22
+    size: 58
+    delay: 0
+  dur: 5.366667
+  at: 370.0
+- id: s108
+  type: footage
+  src: px_112043.mp4
+  in: 0
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 3.133333
+  at: 375.33
+- id: s109
+  type: still
+  src: g_hut_city.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 2.166667
+  at: 378.43
+- id: s110
+  type: still
+  src: c_Bastakia_Windtower.JPG
+  move: pan_up
+  grade: natural
+  elements: []
+  dur: 2.8
+  at: 380.57
+- id: s111
+  type: paper
+  elements:
+  - type: bar
+    x: 220
+    y: 470
+    w: 1100
+    h: 110
+    to: 70
+    color: ice
+    delay: 19
+  - type: icon
+    name: fan
+    x: 1600
+    y: 140
+    size: 220
+    color: ice
+    delay: 106
+  under:
+    src: px_235032.mp4
+    from: 1
+    dim: 0.45
+  dur: 5.433333
+  at: 383.35
+- id: s112
+  type: still
+  src: g_merchant_cheap.jpg
+  move: push_in
+  grade: warm
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 2.833333
+  at: 388.46
+- id: s113
+  type: paper
+  elements:
+  - type: icon
+    name: fan
+    x: 300
+    y: 330
+    size: 300
+    color: ice
+    delay: 64
+  - type: strike
+    x: 290
+    y: 320
+    w: 320
+    h: 320
+    delay: 82
+  - type: grid
+    x: 900
+    y: 260
+    n: 12
+    cols: 4
+    size: 150
+    gap: 20
+    name: pearl
+    every: 1
+    color: ice
+    delay: 115
+  dur: 4.966667
+  at: 391.28
+- id: s114
+  type: map
+  cam:
+    ease: inOut
+    keys:
+    - t: 0
+      lon: 55
+      lat: 25
+      span: 30
+    - t: 2.0
+      lon: 100
+      lat: 30
+      span: 120
+    - t: 3.0
+      lon: 136.8
+      lat: 34.5
+      span: 25
+  elements:
+  - type: region
+    set: countries
+    names:
+    - JPN
+    style: glow
+    t0: 0.5
+  - type: pin
+    lon: 136.84
+    lat: 34.48
+    label: Mikimoto
+    t0: 1.8
+  tint: fire
+  dur: 3.266667
+  at: 396.2
+- id: s115
+  type: still
+  src: g_japan_farm.jpg
+  move: push_in
+  grade: natural
+  elements: []
+  dur: 1.466667
+  at: 399.42
+- id: s116
+  type: map
+  cam:
+    ease: inOut
+    from:
+      lon: 136.8
+      lat: 34.5
+      span: 25
+    to:
+      lon: 40
+      lat: 35
+      span: 300
+    t0: 0
+    dur: 1.6
+  elements:
+  - type: pin
+    lon: 136.84
+    lat: 34.48
+    t0: 0.02
+    sfx: false
+  - type: route
+    points:
+    - - 136.84
+      - 34.48
+    - - -0.12
+      - 51.5
+    t0: 1.12
+    dur: 1.4
+  - type: route
+    points:
+    - - 136.84
+      - 34.48
+    - - 2.35
+      - 48.86
+    t0: 1.52
+    dur: 1.4
+  - type: route
+    points:
+    - - 136.84
+      - 34.48
+    - - -74.0
+      - 40.7
+    t0: 1.92
+    dur: 1.4
+  - type: route
+    points:
+    - - 136.84
+      - 34.48
+    - - 72.88
+      - 19.07
+    t0: 2.32
+    dur: 1.0
+  tint: ice
+  dur: 4.333333
+  at: 400.88
+- id: s117
+  type: paper
+  elements:
+  - type: icon
+    name: pearl
+    x: 220
+    y: 330
+    size: 300
+    color: ice
+    delay: 1
+  - type: icon
+    name: coins
+    x: 820
+    y: 330
+    size: 300
+    color: fire
+    delay: 20
+  - type: arrow
+    d: M1180,350 L1180,620
+    color: '#e0312b'
+    delay: 28
+  - type: icon
+    name: factory
+    x: 1360
+    y: 330
+    size: 300
+    color: ice
+    delay: 64
+  dur: 3.2
+  at: 405.16
+- id: s118
+  type: paper
+  elements:
+  - type: big
+    text: '1929'
+    x: 160
+    y: 330
+    size: 330
+    color: fire
+    delay: 11
+  - type: photo
+    src: c_Crowd_outside_nyse.jpg
+    x: 1000
+    y: 90
+    w: 640
+    rot: 4
+    bw: true
+    delay: 29
+  dur: 1.866667
+  at: 408.32
+- id: s119
+  type: still
+  src: g_merchant_despair.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 3.666667
+  at: 410.16
+- id: s120
+  type: paper
+  elements:
+  - type: chart
+    x: 260
+    y: 210
+    w: 1380
+    h: 560
+    points:
+    - - 0
+      - 0.92
+    - - 0.25
+      - 0.95
+    - - 0.4
+      - 0.6
+    - - 0.55
+      - 0.4
+    - - 0.75
+      - 0.2
+    - - 1
+      - 0.03
+    ticks:
+    - at: 0.1
+      text: 1910s
+    - at: 0.4
+      text: '1929'
+    - at: 0.95
+      text: 1950s
+    dur: 96
+    ylabel: pearling fleets
+    delay: 0
+  - type: grid
+    x: 1450
+    y: 120
+    n: 6
+    cols: 3
+    size: 110
+    gap: 12
+    name: boat
+    every: 1
+    color: ice
+    fadeEvery: 4
+    delay: 3
+    fadeFrom: 72
+  dur: 5.866667
+  at: 413.8
+- id: s121
+  type: paper
+  elements:
+  - type: chart
+    x: 260
+    y: 210
+    w: 1380
+    h: 560
+    points:
+    - - 0
+      - 0.92
+    - - 0.25
+      - 0.95
+    - - 0.4
+      - 0.6
+    - - 0.55
+      - 0.4
+    - - 0.75
+      - 0.2
+    - - 1
+      - 0.03
+    ticks:
+    - at: 0.1
+      text: 1910s
+    - at: 0.4
+      text: '1929'
+    - at: 0.95
+      text: 1950s
+    T: 0
+    dur: 1
+    ylabel: pearling fleets
+    dot:
+      at: 0.5
+      label: '1935'
+      T: 420.9
+      delay: 38
+    delay: 0
+  dur: 4.4
+  at: 419.64
+- id: s122
+  type: footage
+  src: px_236316.mp4
+  in: 2
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 2.366667
+  at: 424.0
+- id: s123
+  type: footage
+  src: dvx_camelref.mp4
+  in: 0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 2.4
+  at: 426.32
+- id: s124
+  type: footage
+  src: dvx_tanker.mp4
+  in: 0
+  grade: archive_lift
+  speed: 1.0
+  elements: []
+  dur: 1.533333
+  at: 428.7
+- id: s125
+  type: paper
+  elements:
+  - type: icon
+    name: diver
+    x: 560
+    y: 300
+    size: 360
+    color: ice
+    delay: 3
+  - type: icon
+    name: clock
+    x: 1060
+    y: 300
+    size: 360
+    color: fire
+    delay: 14
+  dur: 2.733333
+  at: 430.2
+- id: s126
+  type: footage
+  src: px_39861.mp4
+  in: 1
+  grade: natural
+  speed: 1.0
+  transition:
+    kind: fade
+    dur: 0.3
+  elements: []
+  dur: 3.733333
+  at: 432.63
+- id: s127
+  type: still
+  src: g_rashid_old.jpg
+  move: push_in
+  grade: warm
+  elements: []
+  dur: 4.1
+  at: 436.35
+- id: s128
+  type: still
+  src: g_fahidi_night.jpg
+  move: pan_right
+  grade: warm
+  elements: []
+  dur: 1.733333
+  at: 440.39
+- id: s129
+  type: paper
+  elements:
+  - type: icon
+    name: tower
+    x: 300
+    y: 180
+    size: 260
+    color: ice
+    delay: 3
+  - type: icon
+    name: thermometer
+    x: 300
+    y: 470
+    size: 300
+    color: ice
+    delay: 9
+  - type: icon
+    name: hotel
+    x: 1200
+    y: 180
+    size: 260
+    color: fire
+    delay: 27
+  - type: icon
+    name: thermometer
+    x: 1200
+    y: 470
+    size: 300
+    color: fire
+    delay: 33
+  - type: text
+    text: Al Fahidi
+    x: 600
+    y: 260
+    size: 60
+    delay: 3
+  - type: text
+    text: modern district
+    x: 1480
+    y: 260
+    size: 52
+    delay: 27
+  - type: plaque
+    text: ≈ 1 °C cooler
+    x: 560
+    y: 760
+    size: 70
+    color: ice
+    delay: 98
+  tint: ice
+  dur: 4.533333
+  at: 442.1
+- id: s130
+  type: paper
+  elements:
+  - type: icon
+    name: oil
+    x: 1500
+    y: 120
+    size: 260
+    color: fire
+    delay: 3
+  - type: strike
+    x: 1490
+    y: 110
+    w: 280
+    h: 280
+    delay: 117
+  under:
+    src: g_old_new_sunset.jpg
+    dim: 0.05
+    push: 0.08
+  dur: 4.8
+  at: 446.6
+- id: s131
+  type: footage
+  src: px_203952.mp4
+  in: 2
+  grade: warm
+  speed: 1.0
+  elements: []
+  dur: 2.266667
+  at: 451.37
+- id: s132
+  type: paper
+  elements:
+  - type: icon
+    name: tower
+    x: 260
+    y: 280
+    size: 340
+    color: ice
+    delay: 2
+  - type: icon
+    name: camel
+    x: 790
+    y: 280
+    size: 340
+    color: fire
+    delay: 25
+  - type: icon
+    name: boat
+    x: 1320
+    y: 280
+    size: 340
+    color: ice
+    delay: 54
+  - type: icon
+    name: comment
+    x: 790
+    y: 700
+    size: 260
+    color: fire
+    delay: 94
+  dur: 4.766667
+  at: 453.6
+- id: s133
+  type: footage
+  src: px_296958.mp4
+  in: 4
+  grade: warm
+  speed: 1.0
+  transition:
+    kind: fade
+    dur: 0.6
+  focus:
+  - 0.5
+  - 0.45
+  elements: []
+  dur: 6.6
+  at: 457.77
+- id: s134
+  type: footage
+  src: px_26994.mp4
+  in: 5
+  grade: warm
+  speed: 1.0
+  transition:
+    kind: fade
+    dur: 0.6
+  elements: []
+  dur: 5.7
+  at: 463.77

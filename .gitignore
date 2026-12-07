@@ -6,3 +6,5 @@ node_modules/
 __pycache__/
 *.pyc
 examples/*/assets/pixabay_*.mp4
+episodes/*/assets
+episodes/*/build/
