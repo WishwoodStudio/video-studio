@@ -130,7 +130,7 @@ P(94.56, [ic("thermometer", 380, 260, 94.8, 400, "ice"),
 S(98.34, "g_siesta.jpg", "pan_right", "warm")
 P(102.44, [ic("plug", 560, 300, 104.9, 360), strike(550, 290, 380, 380, 106.2),
            {"type": "counter", "from": 0, "to": 0, "suffix": " W", "x": 1100, "y": 380, "size": 220, "T": 106.2}])
-P(107.50, [plaque("Barjeel", 100, 820, 107.8, 80)], under={"src": "c_Wind_Tower_Dubai.jpg", "dim": 0.0, "push": 0.08})
+P(107.50, [plaque("Barjeel", 100, 820, 107.8, 80)], under={"src": "c_Wind_Tower_Dubai.jpg", "dim": 0.0, "push": 0.08, "focus": [0.5, 0.12]})
 P(109.24, [{"type": "barjeel", "mode": "top", "T_tWalls": 109.3, "T_tDown": 111.0}], tint="ice")
 P(114.92, [{"type": "barjeel", "mode": "section", "T_tWalls": 115.2, "T_tDown": 117.3, "T_tUp": 999}], tint="ice")
 P(120.10, [{"type": "barjeel", "mode": "section", "T_tWalls": 0, "T_tDown": 0, "T_tUp": 121.0}], tint="ice")

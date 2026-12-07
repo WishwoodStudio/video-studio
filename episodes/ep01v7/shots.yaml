@@ -622,6 +622,9 @@ shots:
     src: c_Wind_Tower_Dubai.jpg
     dim: 0.0
     push: 0.08
+    focus:
+    - 0.5
+    - 0.12
   dur: 1.766667
   at: 107.5
 - id: s034

@@ -8,3 +8,4 @@ __pycache__/
 examples/*/assets/pixabay_*.mp4
 episodes/*/assets
 episodes/*/build/
+node_modules
